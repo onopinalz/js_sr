@@ -2,43 +2,58 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Форма авторизации</title>
     <link rel="stylesheet" href="styles.css">
-</head>    
+</head>
 
 <body>
+    <div class="snowcontainer" aria-hidden="true">
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❆</span>
+        <span class="snowflake">❆</span>
+        <span class="snowflake">❆</span>
+        <span class="snowflake">❅</span>
+        <span class="snowflake">❅</span>
+        <span class="snowflake">❄</span>
+        <span class="snowflake">❈</span>
+    </div>
+
     <header class="pageheader">
-        <h2>Header</h2>
+        <h1>Header</h1>
     </header>
 
     <main class="pagemain">
-        <div class="logincard">
-            <h3>Sign in</h3>
-            
-            <button class="btn googlebtn">Continue with Google</button>
-            <button class="btn applebtn">Continue with Apple</button>
-            
+        <form class="logincard" id="loginform" novalidate>
+            <h2>Sign in</h2>
+
+            <button type="button" class="btn googlebtn">Continue with Google</button>
+            <button type="button" class="btn applebtn">Continue with Apple</button>
+
             <p class="divider">or</p>
-            
-            <input type="email" id="email" placeholder="Email">
-            <span id="emailerror" class="errormessage"></span>
-            
-            <input type="password" id="password" placeholder="Password">
-            <span id="passworderror" class="errormessage"></span>
-            
+
+            <label class="visuallyhidden" for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" aria-describedby="emailerror">
+            <span id="emailerror" class="errormessage" aria-live="polite"></span>
+
+            <label class="visuallyhidden" for="password">Пароль</label>
+            <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" aria-describedby="passworderror">
+            <span id="passworderror" class="errormessage" aria-live="polite"></span>
+
             <a href="#">Forgot password?</a>
-            
+
             <div class="remembergroup">
-                <input type="checkbox" id="remember">
+                <input type="checkbox" id="remember" name="remember">
                 <label for="remember">Keep me logged in</label>
             </div>
-            
+
             <button type="submit" id="submitbtn" class="btn submitbtn">Sign in</button>
-        </div>
+        </form>
     </main>
 
     <footer class="pagefooter">
-        <h4>Footer</h4>
+        <h2>Footer</h2>
     </footer>
 
     <script src="./index.js"></script>
